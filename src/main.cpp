@@ -7,17 +7,44 @@ void setup() {
   tft.setRotation(1);
   tft.fillScreen(TFT_BLACK);
 
-  // FreeFont setzen (kommt automatisch über TFT_eSPI.h + LOAD_GFXFF)
-  tft.setFreeFont(&FreeSans12pt7b);
-
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
 
-  // einfache Ausgabe
-  tft.setCursor(20, 80);   // baseline!
-  tft.print("FreeFont");
+  int y = 40;
 
-  tft.setCursor(20, 140);
-  tft.print("Test 123");
+  // --- Sans (Standard) ---
+  tft.setFreeFont(&FreeSans12pt7b);
+  tft.setCursor(10, y);
+  tft.print("Sans 12pt");
+  y += 40;
+
+  // --- Serif ---
+  tft.setFreeFont(&FreeSerif12pt7b);
+  tft.setCursor(10, y);
+  tft.print("Serif 12pt");
+  y += 40;
+
+  // --- Mono ---
+  tft.setFreeFont(&FreeMono12pt7b);
+  tft.setCursor(10, y);
+  tft.print("Mono 12pt");
+  y += 40;
+
+  // --- Bold Sans ---
+  tft.setFreeFont(&FreeSansBold12pt7b);
+  tft.setCursor(10, y);
+  tft.print("Sans Bold");
+  y += 40;
+
+  // --- Serif Bold ---
+  tft.setFreeFont(&FreeSerifBold12pt7b);
+  tft.setCursor(10, y);
+  tft.print("Serif Bold");
+  y += 40;
+
+  // --- Zahlen / Mischung ---
+  tft.setFreeFont(&FreeSans12pt7b);
+  tft.setCursor(10, y);
+  tft.print("1234 +-*/");
 }
 
 void loop() {}
